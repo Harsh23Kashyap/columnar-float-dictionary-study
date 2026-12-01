@@ -1,0 +1,187 @@
+{
+ "validator": "validate/validate_extension.py",
+ "run": "results/runs/rerun-clean",
+ "inputs": {
+  "results/runs/rerun-clean/sizes.json": "da2aaf33f6e86c3c453add1cdd10138af84fe8e10a380516ef27a6c3e78c368a",
+  "results/runs/rerun-clean/progress.jsonl": "fb92bc59216e752dc0b8149b995ccaa0641daa5443569042899c20065969e46e",
+  "results/runs/rerun-clean/analysis.json": "b1f0537234f4f13d5782f8a888a5f8ee6e7aba048f362d7858023738cfec2c89",
+  "environment/inputs.sha256": "a5c09f850f69a3ffa9a2150757b95a6a426071682e3e6b7740365d4ce5184f18",
+  "results/freeze.json": "98b878f31d4f93d4c333185225b7eba5e30f7fbc5253dc585fdc2ade884430b8"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "seal: all sealed files match results/freeze.json",
+   "ok": true,
+   "detail": "9 of 9 match; broken []"
+  },
+  {
+   "name": "input hashes: cache files match environment/inputs.sha256",
+   "ok": true,
+   "detail": "18 of 18 match; mismatched []"
+  },
+  {
+   "name": "membership: exactly the 6 protocol workloads, no duplicates",
+   "ok": true,
+   "detail": "['core', 'bi', 'classic', 'geo', 'log', 'ml']"
+  },
+  {
+   "name": "order: sizes.json rows follow the protocol workload order",
+   "ok": true,
+   "detail": "['core', 'bi', 'classic', 'geo', 'log', 'ml']"
+  },
+  {
+   "name": "progress.jsonl lists the same workloads in the same order",
+   "ok": true,
+   "detail": "['core', 'bi', 'classic', 'geo', 'log', 'ml'] vs ['core', 'bi', 'classic', 'geo', 'log', 'ml']"
+  },
+  {
+   "name": "pyarrow version is the locked 18.1.0",
+   "ok": true,
+   "detail": "18.1.0"
+  },
+  {
+   "name": "every workload has 1,000,000 rows",
+   "ok": true,
+   "detail": "{'core': 1000000, 'bi': 1000000, 'classic': 1000000, 'geo': 1000000, 'log': 1000000, 'ml': 1000000}"
+  },
+  {
+   "name": "float column list matches the Arrow schema file per workload",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "protocol float counts: log 8, ml 9, classic 1, geo 1",
+   "ok": true,
+   "detail": "{'core': 4, 'bi': 4, 'classic': 1, 'geo': 1, 'log': 8, 'ml': 9}"
+  },
+  {
+   "name": "identities: non-float bytes equal in A and C; column chunks fit inside each file; keys consistent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "analysis.json matches the independent recomputation (E, verdict, controls, direction, mechanism)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary decision rule: E >= 0.8 on log and ml gives supported",
+   "ok": true,
+   "detail": "E log 0.985983672015905, ml 1.2318389203727917"
+  },
+  {
+   "name": "negative control: |change| under 2% on classic and geo",
+   "ok": true,
+   "detail": "{'classic': 0.008326275668375878, 'geo': -0.0022612616061507785}"
+  },
+  {
+   "name": "mechanism: at least 90% of C minus A sits in float chunks on log and ml",
+   "ok": true,
+   "detail": "{'log': {'float_share_of_delta': 1.0000171255446153, 'float_cols_dict_encoded': 8, 'float_cols': 8}, 'ml': {'float_share_of_delta': 1.0000044209932042, 'float_cols_dict_encoded': 9, 'float_cols': 9}}"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the log and ml rows",
+   "rejected": true,
+   "failed_checks": [
+    "order: sizes.json rows follow the protocol workload order",
+    "progress.jsonl lists the same workloads in the same order"
+   ]
+  },
+  {
+   "name": "score change: +1,000 bytes on log arm C",
+   "rejected": true,
+   "failed_checks": [
+    "analysis.json matches the independent recomputation (E, verdict, controls, direction, mechanism)"
+   ]
+  },
+  {
+   "name": "membership change: drop geo",
+   "rejected": true,
+   "failed_checks": [
+    "membership: exactly the 6 protocol workloads, no duplicates",
+    "order: sizes.json rows follow the protocol workload order",
+    "progress.jsonl lists the same workloads in the same order"
+   ]
+  },
+  {
+   "name": "membership change: duplicate classic in place of geo",
+   "rejected": true,
+   "failed_checks": [
+    "membership: exactly the 6 protocol workloads, no duplicates",
+    "order: sizes.json rows follow the protocol workload order",
+    "progress.jsonl lists the same workloads in the same order"
+   ]
+  },
+  {
+   "name": "label flip: swap log and ml workload labels",
+   "rejected": true,
+   "failed_checks": [
+    "order: sizes.json rows follow the protocol workload order",
+    "progress.jsonl lists the same workloads in the same order",
+    "float column list matches the Arrow schema file per workload"
+   ]
+  },
+  {
+   "name": "label flip: reported verdict set to refuted",
+   "rejected": true,
+   "failed_checks": [
+    "analysis.json matches the independent recomputation (E, verdict, controls, direction, mechanism)"
+   ]
+  },
+  {
+   "name": "label flip: classic direction set to Parquet smaller",
+   "rejected": true,
+   "failed_checks": [
+    "analysis.json matches the independent recomputation (E, verdict, controls, direction, mechanism)"
+   ]
+  },
+  {
+   "name": "score change: swap Parquet and ORC bytes on ml",
+   "rejected": true,
+   "failed_checks": [
+    "analysis.json matches the independent recomputation (E, verdict, controls, direction, mechanism)",
+    "primary decision rule: E >= 0.8 on log and ml gives supported"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "log": 0.985983672015905,
+   "ml": 1.2318389203727917
+  },
+  "primary_verdict": "supported",
+  "E_all": {
+   "core": 1.119653104839336,
+   "bi": 0.7076538733639901,
+   "classic": null,
+   "geo": null,
+   "log": 0.985983672015905,
+   "ml": 1.2318389203727917
+  },
+  "negative_control_change": {
+   "classic": 0.008326275668375878,
+   "geo": -0.0022612616061507785
+  },
+  "mechanism": {
+   "log": {
+    "float_share_of_delta": 1.0000171255446153,
+    "float_cols_dict_encoded": 8,
+    "float_cols": 8
+   },
+   "ml": {
+    "float_share_of_delta": 1.0000044209932042,
+    "float_cols_dict_encoded": 9,
+    "float_cols": 9
+   }
+  }
+ },
+ "counts": {
+  "checks_ok": 14,
+  "checks_total": 14,
+  "corruptions_rejected": 8,
+  "corruptions_total": 8
+ }
+}

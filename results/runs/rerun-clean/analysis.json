@@ -1,0 +1,35 @@
+{
+ "E": {
+  "core": 1.119653104839336,
+  "bi": 0.7076538733639901,
+  "classic": null,
+  "geo": null,
+  "log": 0.985983672015905,
+  "ml": 1.2318389203727917
+ },
+ "primary_verdict": "supported",
+ "negative_control_change": {
+  "classic": 0.00832627566837596,
+  "geo": -0.0022612616061508106
+ },
+ "direction_parquet_smaller": {
+  "core": true,
+  "bi": true,
+  "classic": false,
+  "geo": false,
+  "log": true,
+  "ml": true
+ },
+ "mechanism": {
+  "log": {
+   "float_share_of_delta": 1.0000171255446153,
+   "float_cols_dict_encoded": 8,
+   "float_cols": 8
+  },
+  "ml": {
+   "float_share_of_delta": 1.0000044209932042,
+   "float_cols_dict_encoded": 9,
+   "float_cols": 9
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{"pairs": [
+ {"name": "light ink on sheet", "fg": "#22262e", "bg": "#f3f5f8", "kind": "text"},
+ {"name": "light muted on sheet", "fg": "#4f5866", "bg": "#f3f5f8", "kind": "text"},
+ {"name": "light accent on sheet", "fg": "#70548c", "bg": "#f3f5f8", "kind": "text"},
+ {"name": "light ink on card", "fg": "#22262e", "bg": "#ffffff", "kind": "text"},
+ {"name": "light muted on card", "fg": "#4f5866", "bg": "#ffffff", "kind": "text"},
+ {"name": "light accent on card", "fg": "#70548c", "bg": "#ffffff", "kind": "text"},
+ {"name": "light rule on card", "fg": "#8a93a3", "bg": "#ffffff", "kind": "ui"},
+ {"name": "light orc tick on card", "fg": "#3b4250", "bg": "#ffffff", "kind": "ui"},
+ {"name": "light chunk fill on card", "fg": "#7f899a", "bg": "#ffffff", "kind": "ui"},
+ {"name": "dark ink on sheet", "fg": "#e6e8ee", "bg": "#15181e", "kind": "text"},
+ {"name": "dark muted on sheet", "fg": "#aab2c0", "bg": "#15181e", "kind": "text"},
+ {"name": "dark accent on sheet", "fg": "#c4a9e0", "bg": "#15181e", "kind": "text"},
+ {"name": "dark ink on card", "fg": "#e6e8ee", "bg": "#1e222a", "kind": "text"},
+ {"name": "dark muted on card", "fg": "#aab2c0", "bg": "#1e222a", "kind": "text"},
+ {"name": "dark accent on card", "fg": "#c4a9e0", "bg": "#1e222a", "kind": "text"},
+ {"name": "dark rule on card", "fg": "#6c7584", "bg": "#1e222a", "kind": "ui"},
+ {"name": "dark orc tick on card", "fg": "#d0d5de", "bg": "#1e222a", "kind": "ui"},
+ {"name": "dark chunk fill on card", "fg": "#7b8597", "bg": "#1e222a", "kind": "ui"}
+]}

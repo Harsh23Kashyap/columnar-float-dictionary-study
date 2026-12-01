@@ -1,0 +1,389 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Turning off dictionary encoding for float columns only removes 98.6% of Parquet's byte lead over ORC on log and 123.2% on ml.",
+   "display_values": [
+    "98.6%",
+    "123.2%"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The protocol's bar was at least 80% on both workloads, so the sealed verdict is supported (2 of 2 primary workloads at or above 0.8).",
+   "display_values": [
+    "80%",
+    "2 of 2",
+    "0.8"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "On log the lead is 6,632,907 bytes and C adds 6,539,938 bytes; on ml the lead is 22,034,717 bytes and C adds 27,143,222 bytes, leaving Parquet 5,108,505 bytes (5.09%) larger than ORC.",
+   "display_values": [
+    "6,632,907",
+    "6,539,938",
+    "22,034,717",
+    "27,143,222",
+    "5,108,505",
+    "5.09%"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "In the default Parquet files, 8 of 8 float columns on log and 9 of 9 on ml use RLE_DICTIONARY, and float column chunks carry 100.0% of the size change on both.",
+   "display_values": [
+    "8 of 8",
+    "9 of 9",
+    "100.0%"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "On the negative-control workloads with 1 float column of 20, the change is +0.83% on classic and -0.23% on geo, both under 2%.",
+   "display_values": [
+    "1",
+    "20",
+    "+0.83%",
+    "-0.23%",
+    "2%"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Under default settings Parquet is smaller than ORC on core, bi, log and ml and larger on classic and geo, matching the Figure 6a readings on 6 of 6 workloads.",
+   "display_values": [
+    "6 of 6",
+    "6a"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Every measured size is 2.5% to 8.1% above the bar height read by eye from Figure 6a, 12 of 12 bars inside the 30% band.",
+   "display_values": [
+    "2.5%",
+    "8.1%",
+    "12 of 12",
+    "30%",
+    "6a"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "An independent validator passed 14 of 14 checks and rejected 8 of 8 planted corruptions.",
+   "display_values": [
+    "14 of 14",
+    "8 of 8"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A clean rerun reproduced all 18 of 18 file byte counts exactly.",
+   "display_values": [
+    "18 of 18"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Files were written with pyarrow 18.1.0 at 1,000,000 rows by 20 columns per workload, because pyarrow 9.0.0 has no wheel for CPython 3.12.",
+   "display_values": [
+    "18.1.0",
+    "1,000,000",
+    "20",
+    "9.0.0",
+    "3.12"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The authors' writer path (arrow-rs parquet-fromcsv, ORC C++ csv-import, Arrow v9.0.0) was not run.",
+   "display_values": [
+    "v9.0.0"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "E is 1.120 on core and 0.708 on bi, and undefined on classic and geo, where Parquet is larger than ORC.",
+   "display_values": [
+    "1.120",
+    "0.708"
+   ]
+  }
+ ],
+ "workloads": [
+  {
+   "workload": "core",
+   "rows": 1000000,
+   "parquet_bytes": 28705541,
+   "orc_bytes": 35850178,
+   "parquet_nofloatdict_bytes": 36705056,
+   "nonfloat_bytes": 11349482,
+   "float_cols": [
+    {
+     "name": "col8",
+     "bytes_dict": 1660909,
+     "bytes_nodict": 4895201,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col9",
+     "bytes_dict": 5571450,
+     "bytes_nodict": 6116513,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col10",
+     "bytes_dict": 7643425,
+     "bytes_nodict": 7386210,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col11",
+     "bytes_dict": 2476541,
+     "bytes_nodict": 6953982,
+     "dictionary_in_default": true
+    }
+   ],
+   "E": 1.119653104839336,
+   "parquet_smaller": true,
+   "negative_control_change": null,
+   "claim_ids": [
+    "C12"
+   ]
+  },
+  {
+   "workload": "bi",
+   "rows": 1000000,
+   "parquet_bytes": 21528751,
+   "orc_bytes": 23790351,
+   "parquet_nofloatdict_bytes": 23129181,
+   "nonfloat_bytes": 2417823,
+   "float_cols": [
+    {
+     "name": "col10",
+     "bytes_dict": 2213395,
+     "bytes_nodict": 4690291,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col11",
+     "bytes_dict": 3189851,
+     "bytes_nodict": 2923242,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col12",
+     "bytes_dict": 6289074,
+     "bytes_nodict": 5991697,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col13",
+     "bytes_dict": 7414824,
+     "bytes_nodict": 7102417,
+     "dictionary_in_default": true
+    }
+   ],
+   "E": 0.7076538733639901,
+   "parquet_smaller": true,
+   "negative_control_change": null,
+   "claim_ids": [
+    "C12"
+   ]
+  },
+  {
+   "workload": "classic",
+   "rows": 1000000,
+   "parquet_bytes": 198513485,
+   "orc_bytes": 183558418,
+   "parquet_nofloatdict_bytes": 200166363,
+   "nonfloat_bytes": 197251668,
+   "float_cols": [
+    {
+     "name": "col7",
+     "bytes_dict": 1257797,
+     "bytes_nodict": 2910688,
+     "dictionary_in_default": true
+    }
+   ],
+   "E": null,
+   "parquet_smaller": false,
+   "negative_control_change": 0.00832627566837596,
+   "claim_ids": [
+    "C5",
+    "C12"
+   ]
+  },
+  {
+   "workload": "geo",
+   "rows": 1000000,
+   "parquet_bytes": 112008712,
+   "orc_bytes": 104006897,
+   "parquet_nofloatdict_bytes": 111755431,
+   "nonfloat_bytes": 104567470,
+   "float_cols": [
+    {
+     "name": "col7",
+     "bytes_dict": 7437431,
+     "bytes_nodict": 7184170,
+     "dictionary_in_default": true
+    }
+   ],
+   "E": null,
+   "parquet_smaller": false,
+   "negative_control_change": -0.0022612616061508106,
+   "claim_ids": [
+    "C5",
+    "C12"
+   ]
+  },
+  {
+   "workload": "log",
+   "rows": 1000000,
+   "parquet_bytes": 17893788,
+   "orc_bytes": 24526695,
+   "parquet_nofloatdict_bytes": 24433726,
+   "nonfloat_bytes": 1680242,
+   "float_cols": [
+    {
+     "name": "col5",
+     "bytes_dict": 1304943,
+     "bytes_nodict": 3218553,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col6",
+     "bytes_dict": 4081520,
+     "bytes_nodict": 3966171,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col7",
+     "bytes_dict": 1997661,
+     "bytes_nodict": 3716735,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col8",
+     "bytes_dict": 6009953,
+     "bytes_nodict": 5851458,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col9",
+     "bytes_dict": 1270755,
+     "bytes_nodict": 2258555,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col10",
+     "bytes_dict": 418384,
+     "bytes_nodict": 1258200,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col11",
+     "bytes_dict": 5449,
+     "bytes_nodict": 383558,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col12",
+     "bytes_dict": 1121080,
+     "bytes_nodict": 2096565,
+     "dictionary_in_default": true
+    }
+   ],
+   "E": 0.985983672015905,
+   "parquet_smaller": true,
+   "negative_control_change": null,
+   "claim_ids": [
+    "C1",
+    "C3",
+    "C4"
+   ]
+  },
+  {
+   "workload": "ml",
+   "rows": 1000000,
+   "parquet_bytes": 78407610,
+   "orc_bytes": 100442327,
+   "parquet_nofloatdict_bytes": 105550832,
+   "nonfloat_bytes": 60044874,
+   "float_cols": [
+    {
+     "name": "col5",
+     "bytes_dict": 4327,
+     "bytes_nodict": 382776,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col6",
+     "bytes_dict": 1690486,
+     "bytes_nodict": 5678279,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col7",
+     "bytes_dict": 7054048,
+     "bytes_nodict": 6743294,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col8",
+     "bytes_dict": 1664079,
+     "bytes_nodict": 5569742,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col9",
+     "bytes_dict": 1522277,
+     "bytes_nodict": 5394115,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col10",
+     "bytes_dict": 1390076,
+     "bytes_nodict": 4327875,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col11",
+     "bytes_dict": 1531902,
+     "bytes_nodict": 5471589,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col12",
+     "bytes_dict": 1680598,
+     "bytes_nodict": 5984880,
+     "dictionary_in_default": true
+    },
+    {
+     "name": "col13",
+     "bytes_dict": 1821107,
+     "bytes_nodict": 5949692,
+     "dictionary_in_default": true
+    }
+   ],
+   "E": 1.2318389203727917,
+   "parquet_smaller": true,
+   "negative_control_change": null,
+   "claim_ids": [
+    "C1",
+    "C3",
+    "C4"
+   ]
+  }
+ ],
+ "pyarrow": "18.1.0",
+ "source": {
+  "sizes": "results/runs/sealed-1/sizes.json",
+  "analysis": "results/runs/sealed-1/analysis.json",
+  "sizes_sha256": "da2aaf33f6e86c3c453add1cdd10138af84fe8e10a380516ef27a6c3e78c368a",
+  "analysis_sha256": "b1f0537234f4f13d5782f8a888a5f8ee6e7aba048f362d7858023738cfec2c89"
+ },
+ "data_sha256": "ea0745fa830117ae18e917ffec4a162666ebee33fe8cbf447ead7cf25e34f36b"
+}

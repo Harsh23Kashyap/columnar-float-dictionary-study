@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-036-prefs"],
+  "steps": [
+    {"name": "choose the log workload", "actions": [{"select": ["#pick", "log"]}], "expect": [{"text": ["#case-h", "log"]}, {"count": ["#case-cols tbody tr", 8]}]},
+    {"name": "compare with classic", "actions": [{"select": ["#compare", "classic"]}], "expect": [{"text": ["#cmp-h", "classic"]}, {"text": ["#cmp-facts", "undefined"]}]},
+    {"name": "open methods", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"before": [{"select": ["#pick", "ml"]}, {"select": ["#compare", "geo"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 5
+}

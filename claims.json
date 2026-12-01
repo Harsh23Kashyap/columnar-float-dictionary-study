@@ -1,0 +1,167 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Turning off dictionary encoding for float columns only removes 98.6% of Parquet's byte lead over ORC on log and 123.2% on ml.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/sealed-1/analysis.json#/E/log",
+    "results/runs/sealed-1/analysis.json#/E/ml"
+   ],
+   "display_values": [
+    "98.6%",
+    "123.2%"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The protocol's bar was at least 80% on both workloads, so the sealed verdict is supported (2 of 2 primary workloads at or above 0.8).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/sealed-1/analysis.json#/primary_verdict",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "80%",
+    "2 of 2",
+    "0.8"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "On log the lead is 6,632,907 bytes and C adds 6,539,938 bytes; on ml the lead is 22,034,717 bytes and C adds 27,143,222 bytes, leaving Parquet 5,108,505 bytes (5.09%) larger than ORC.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/sealed-1/sizes.json#/rows/4",
+    "results/runs/sealed-1/sizes.json#/rows/5"
+   ],
+   "display_values": [
+    "6,632,907",
+    "6,539,938",
+    "22,034,717",
+    "27,143,222",
+    "5,108,505",
+    "5.09%"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "In the default Parquet files, 8 of 8 float columns on log and 9 of 9 on ml use RLE_DICTIONARY, and float column chunks carry 100.0% of the size change on both.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/sealed-1/analysis.json#/mechanism"
+   ],
+   "display_values": [
+    "8 of 8",
+    "9 of 9",
+    "100.0%"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "On the negative-control workloads with 1 float column of 20, the change is +0.83% on classic and -0.23% on geo, both under 2%.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/sealed-1/analysis.json#/negative_control_change"
+   ],
+   "display_values": [
+    "1",
+    "20",
+    "+0.83%",
+    "-0.23%",
+    "2%"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Under default settings Parquet is smaller than ORC on core, bi, log and ml and larger on classic and geo, matching the Figure 6a readings on 6 of 6 workloads.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/sealed-1/analysis.json#/direction_parquet_smaller",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "6 of 6",
+    "6a"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Every measured size is 2.5% to 8.1% above the bar height read by eye from Figure 6a, 12 of 12 bars inside the 30% band.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/sealed-1/sizes.json",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "2.5%",
+    "8.1%",
+    "12 of 12",
+    "30%",
+    "6a"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "An independent validator passed 14 of 14 checks and rejected 8 of 8 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/sealed-1-validation.json"
+   ],
+   "display_values": [
+    "14 of 14",
+    "8 of 8"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A clean rerun reproduced all 18 of 18 file byte counts exactly.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json"
+   ],
+   "display_values": [
+    "18 of 18"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Files were written with pyarrow 18.1.0 at 1,000,000 rows by 20 columns per workload, because pyarrow 9.0.0 has no wheel for CPython 3.12.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/sealed-1/sizes.json",
+    "environment/uv.lock"
+   ],
+   "display_values": [
+    "18.1.0",
+    "1,000,000",
+    "20",
+    "9.0.0",
+    "3.12"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The authors' writer path (arrow-rs parquet-fromcsv, ORC C++ csv-import, Arrow v9.0.0) was not run.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "v9.0.0"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "E is 1.120 on core and 0.708 on bi, and undefined on classic and geo, where Parquet is larger than ORC.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/sealed-1/analysis.json#/E"
+   ],
+   "display_values": [
+    "1.120",
+    "0.708"
+   ]
+  }
+ ]
+}

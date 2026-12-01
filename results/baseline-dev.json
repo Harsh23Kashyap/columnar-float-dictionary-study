@@ -1,0 +1,54 @@
+{
+ "slice_rows": 100000,
+ "pyarrow": "18.1.0",
+ "rows": [
+  {
+   "workload": "core",
+   "rows": 100000,
+   "float_cols": 4,
+   "parquet_bytes": 3254604,
+   "orc_bytes": 3618751,
+   "parquet_nofloatdict_bytes": 3561123
+  },
+  {
+   "workload": "bi",
+   "rows": 100000,
+   "float_cols": 4,
+   "parquet_bytes": 2504097,
+   "orc_bytes": 2264323,
+   "parquet_nofloatdict_bytes": 2207946
+  },
+  {
+   "workload": "classic",
+   "rows": 100000,
+   "float_cols": 1,
+   "parquet_bytes": 19789535,
+   "orc_bytes": 18644922,
+   "parquet_nofloatdict_bytes": 19950301
+  },
+  {
+   "workload": "geo",
+   "rows": 100000,
+   "float_cols": 1,
+   "parquet_bytes": 11988799,
+   "orc_bytes": 11031365,
+   "parquet_nofloatdict_bytes": 11828997
+  },
+  {
+   "workload": "log",
+   "rows": 100000,
+   "float_cols": 8,
+   "parquet_bytes": 2210591,
+   "orc_bytes": 2505187,
+   "parquet_nofloatdict_bytes": 2505765
+  },
+  {
+   "workload": "ml",
+   "rows": 100000,
+   "float_cols": 9,
+   "parquet_bytes": 8196656,
+   "orc_bytes": 10064887,
+   "parquet_nofloatdict_bytes": 10498604
+  }
+ ]
+}

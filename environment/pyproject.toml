@@ -1,0 +1,9 @@
+[project]
+name = "study-036-env"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+  "pyarrow==18.1.0",
+  "numpy==2.1.3",
+  "pytest==8.3.4",
+]

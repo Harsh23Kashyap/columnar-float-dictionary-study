@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <meta name="color-scheme" content="light dark">
+  <title>Float dictionaries and Parquet's size lead over ORC</title>
+  <meta name="description" content="An independent study of Figure 6a in An Empirical Evaluation of Columnar Storage Formats: what drives Parquet's smaller files on the log and ml workloads.">
+  <script type="module" crossorigin src="/columnar-float-dictionary-study/assets/main-Cq6QZWsY.js"></script>
+  <link rel="stylesheet" crossorigin href="/columnar-float-dictionary-study/assets/main-DNBHvV45.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs its bundled data.json file; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <header class="sheet-head">
+        <div class="lede">
+          <p class="kicker">Independent study of a columnar storage paper</p>
+          <h1>Why do Parquet files come out smaller than ORC on the log and ml workloads?</h1>
+          <p><strong>What the paper showed.</strong> With default settings, the paper's Figure 6a has no single winner on file size: Parquet is smaller on log and ml, ORC is smaller on the string-heavy classic and geo. The authors explain Parquet's wins by dictionary encoding of float columns, which ORC does not do for floats.</p>
+          <p><strong>What we found.</strong> Turning off dictionary encoding for float columns only removes 98.6% of Parquet's byte lead over ORC on log and 123.2% on ml. The sealed bar was at least 80% on both, so the verdict is supported on 2 of 2 primary workloads.</p>
+          <p><strong>Control.</strong> On classic and geo, which have 1 float column of 20, the same switch changes Parquet's size by +0.83% and -0.23%, both under 2%.</p>
+          <p><a class="action" href="#bench">Open the file bench and inspect one workload</a></p>
+        </div>
+        <figure class="saved">
+          <figcaption><span class="mono">ml</span> saved example: one file, 1,000,000 rows by 20 columns, drawn as column chunks sized by bytes</figcaption>
+          <div id="hero-strip" class="scroll-region" role="region" aria-label="Column strip for the ml workload" tabindex="0"></div>
+          <p class="note">Plum chunks are the float columns after dictionary encoding is turned off. The dark tick is the ORC file size on the same byte axis.</p>
+        </figure>
+      </header>
+
+      <section class="half" aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper, default settings: Parquet against ORC on 6 workloads</h2>
+        <div class="two">
+          <div>
+            <h3>What it set out to do</h3>
+            <p>"An Empirical Evaluation of Columnar Storage Formats" (Zeng, Hui, Shen, Pavlo, McKinney and Zhang) compares Parquet and ORC on synthetic tables whose column properties are drawn from real data sets. Figure 6a reports the file size of each format for each workload with default settings and Snappy compression on both.</p>
+            <h3>Its method in plain terms</h3>
+            <p>Write the same table once as Parquet and once as ORC, each with its library defaults, and compare the bytes on disk. The paper concludes there is no clear winner on size and credits Parquet's wins on float-heavy tables to dictionary encoding.</p>
+          </div>
+          <div>
+            <h3>Default settings, 1,000,000 rows by 20 columns: what we reproduced</h3>
+            <p>We wrote all 6 released workloads with pyarrow 18.1.0, because pyarrow 9.0.0 has no wheel for CPython 3.12. Parquet is smaller than ORC on core, bi, log and ml and larger on classic and geo, matching the Figure 6a readings on 6 of 6 workloads.</p>
+            <p>How close: every measured size is 2.5% to 8.1% above the bar height we read by eye from Figure 6a, so 12 of 12 bars sit inside the 30% band. The paper prints no numbers for that figure, so the readings carry visual error.</p>
+            <p>The authors' own writer path (arrow-rs parquet-fromcsv, ORC C++ csv-import, Arrow v9.0.0) was not run.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="half" aria-labelledby="ours-h">
+        <h2 id="ours-h">Our extension, float dictionaries off: log and ml</h2>
+        <div class="two">
+          <div>
+            <h3>What we changed</h3>
+            <p>Three files per workload: A is Parquet with defaults, B is ORC with defaults, C is Parquet with dictionary encoding turned off for float columns only. The share E = (C minus A) / (B minus A) says how much of Parquet's lead over ORC the float dictionaries account for.</p>
+            <h3>Log and ml, 1,000,000 rows: the result</h3>
+            <p>On log the lead is 6,632,907 bytes and C adds 6,539,938 bytes. On ml the lead is 22,034,717 bytes and C adds 27,143,222 bytes, which leaves Parquet 5,108,505 bytes (5.09%) larger than ORC.</p>
+            <p>Mechanism: in the default Parquet files, 8 of 8 float columns on log and 9 of 9 on ml use RLE_DICTIONARY, and float column chunks carry 100.0% of the size change on both.</p>
+          </div>
+          <div>
+            <h3>Classic and geo, 1 float column of 20: the negative control</h3>
+            <p>The switch changes Parquet's size by +0.83% on classic and -0.23% on geo, both under 2%.</p>
+            <h3>Core and bi, where Parquet also leads: outside the sealed test</h3>
+            <p>E is 1.120 on core and 0.708 on bi. It is undefined on classic and geo, where Parquet is larger than ORC.</p>
+            <figure class="chart-fig">
+              <figcaption>Measured file bytes per workload, default settings and float dictionaries off. Bars start at zero bytes.</figcaption>
+              <div id="overview" class="scroll-region" role="region" aria-label="File bytes for every workload" tabindex="0"></div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">File bench: one workload at 1,000,000 rows, three files</h2>
+        <p class="muted">Pick a workload to see where its bytes go and compare it with a second one. The exported sheet can be checked with the bundled script, which recomputes every field.</p>
+        <div class="controls">
+          <label for="pick">Workload</label>
+          <select id="pick"></select>
+          <label for="compare">Compare with</label>
+          <select id="compare"></select>
+        </div>
+        <div class="bench-grid">
+          <div class="panel">
+            <h3 id="case-h">Evidence sheet</h3>
+            <div id="case-strip" class="scroll-region" role="region" aria-label="Column strip for the chosen workload" tabindex="0"></div>
+            <dl id="case-facts" class="pair-list mono-values"></dl>
+            <div class="scroll-region" role="region" aria-label="Float column bytes for the chosen workload" tabindex="0">
+              <table id="case-cols"></table>
+            </div>
+          </div>
+          <div class="panel">
+            <h3 id="cmp-h">Compared workload</h3>
+            <div id="cmp-strip" class="scroll-region" role="region" aria-label="Column strip for the compared workload" tabindex="0"></div>
+            <dl id="cmp-facts" class="pair-list mono-values"></dl>
+            <h3>How E is formed for the chosen workload</h3>
+            <ol id="walk" class="walk"></ol>
+            <div class="play-row">
+              <button id="play" type="button">Play the four steps</button>
+              <button id="pause" type="button">Pause</button>
+              <span id="playstate" class="muted">paused</span>
+            </div>
+          </div>
+        </div>
+        <div class="export-row">
+          <button id="export" type="button" class="primary">Export file sheet (JSON)</button>
+          <span id="export-status" role="status" class="muted"></span>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="more-h">
+        <h2 id="more-h">Methods, limits and evidence</h2>
+        <details>
+          <summary>Methods</summary>
+          <p>Inputs are the paper's released CSVs and Arrow schema files for the 6 workloads, written with the repository's default settings files (Snappy on both formats). Float columns are taken from the Arrow schema. The protocol, the writer and the analysis were sealed before the full run; the extension arm had been seen only on a development slice of the first rows.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <ul>
+            <li>One writer for both formats, pyarrow 18.1.0. The authors' writer path was not run.</li>
+            <li>The 6 tables are synthetic. No real data set was tested.</li>
+            <li>Only bytes on disk were measured. Scan time and other float encodings were not tested.</li>
+            <li>The Figure 6a comparison uses bar heights read by eye.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Evidence and reruns</summary>
+          <p>An independent validator passed 14 of 14 checks and rejected 8 of 8 planted corruptions. A clean rerun reproduced all 18 of 18 file byte counts exactly. Byte counts are deterministic, so there is no sampling noise.</p>
+          <p class="muted" id="prov"></p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <p>Paper: "An Empirical Evaluation of Columnar Storage Formats", arXiv 2304.05028. Code: the authors' evaluation and format repositories, MIT license. The workload CSVs carry no stated license, so they are used locally and are not redistributed here. Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "An Empirical Evaluation of Columnar Storage Formats"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/columnar-float-dictionary-study">Source and supplied research evidence</a></p></body>
+</html>

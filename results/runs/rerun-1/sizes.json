@@ -1,0 +1,323 @@
+{
+ "pyarrow": "18.1.0",
+ "rows": [
+  {
+   "workload": "core",
+   "rows": 1000000,
+   "float_cols": [
+    "col8",
+    "col9",
+    "col10",
+    "col11"
+   ],
+   "parquet_bytes": 28705541,
+   "orc_bytes": 35850178,
+   "parquet_nofloatdict_bytes": 36705056,
+   "float_col_bytes_dict": {
+    "col8": 1660909,
+    "col9": 5571450,
+    "col10": 7643425,
+    "col11": 2476541
+   },
+   "float_col_bytes_nodict": {
+    "col8": 4895201,
+    "col9": 6116513,
+    "col10": 7386210,
+    "col11": 6953982
+   },
+   "nonfloat_bytes_dict": 11349482,
+   "nonfloat_bytes_nodict": 11349482,
+   "float_encodings_default": {
+    "col8": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col9": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col10": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col11": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ]
+   }
+  },
+  {
+   "workload": "bi",
+   "rows": 1000000,
+   "float_cols": [
+    "col10",
+    "col11",
+    "col12",
+    "col13"
+   ],
+   "parquet_bytes": 21528751,
+   "orc_bytes": 23790351,
+   "parquet_nofloatdict_bytes": 23129181,
+   "float_col_bytes_dict": {
+    "col10": 2213395,
+    "col11": 3189851,
+    "col12": 6289074,
+    "col13": 7414824
+   },
+   "float_col_bytes_nodict": {
+    "col10": 4690291,
+    "col11": 2923242,
+    "col12": 5991697,
+    "col13": 7102417
+   },
+   "nonfloat_bytes_dict": 2417823,
+   "nonfloat_bytes_nodict": 2417823,
+   "float_encodings_default": {
+    "col10": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col11": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col12": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col13": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ]
+   }
+  },
+  {
+   "workload": "classic",
+   "rows": 1000000,
+   "float_cols": [
+    "col7"
+   ],
+   "parquet_bytes": 198513485,
+   "orc_bytes": 183558418,
+   "parquet_nofloatdict_bytes": 200166363,
+   "float_col_bytes_dict": {
+    "col7": 1257797
+   },
+   "float_col_bytes_nodict": {
+    "col7": 2910688
+   },
+   "nonfloat_bytes_dict": 197251668,
+   "nonfloat_bytes_nodict": 197251668,
+   "float_encodings_default": {
+    "col7": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ]
+   }
+  },
+  {
+   "workload": "geo",
+   "rows": 1000000,
+   "float_cols": [
+    "col7"
+   ],
+   "parquet_bytes": 112008712,
+   "orc_bytes": 104006897,
+   "parquet_nofloatdict_bytes": 111755431,
+   "float_col_bytes_dict": {
+    "col7": 7437431
+   },
+   "float_col_bytes_nodict": {
+    "col7": 7184170
+   },
+   "nonfloat_bytes_dict": 104567470,
+   "nonfloat_bytes_nodict": 104567470,
+   "float_encodings_default": {
+    "col7": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ]
+   }
+  },
+  {
+   "workload": "log",
+   "rows": 1000000,
+   "float_cols": [
+    "col5",
+    "col6",
+    "col7",
+    "col8",
+    "col9",
+    "col10",
+    "col11",
+    "col12"
+   ],
+   "parquet_bytes": 17893788,
+   "orc_bytes": 24526695,
+   "parquet_nofloatdict_bytes": 24433726,
+   "float_col_bytes_dict": {
+    "col5": 1304943,
+    "col6": 4081520,
+    "col7": 1997661,
+    "col8": 6009953,
+    "col9": 1270755,
+    "col10": 418384,
+    "col11": 5449,
+    "col12": 1121080
+   },
+   "float_col_bytes_nodict": {
+    "col5": 3218553,
+    "col6": 3966171,
+    "col7": 3716735,
+    "col8": 5851458,
+    "col9": 2258555,
+    "col10": 1258200,
+    "col11": 383558,
+    "col12": 2096565
+   },
+   "nonfloat_bytes_dict": 1680242,
+   "nonfloat_bytes_nodict": 1680242,
+   "float_encodings_default": {
+    "col5": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col6": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col7": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col8": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col9": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col10": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col11": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col12": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ]
+   }
+  },
+  {
+   "workload": "ml",
+   "rows": 1000000,
+   "float_cols": [
+    "col5",
+    "col6",
+    "col7",
+    "col8",
+    "col9",
+    "col10",
+    "col11",
+    "col12",
+    "col13"
+   ],
+   "parquet_bytes": 78407610,
+   "orc_bytes": 100442327,
+   "parquet_nofloatdict_bytes": 105550832,
+   "float_col_bytes_dict": {
+    "col5": 4327,
+    "col6": 1690486,
+    "col7": 7054048,
+    "col8": 1664079,
+    "col9": 1522277,
+    "col10": 1390076,
+    "col11": 1531902,
+    "col12": 1680598,
+    "col13": 1821107
+   },
+   "float_col_bytes_nodict": {
+    "col5": 382776,
+    "col6": 5678279,
+    "col7": 6743294,
+    "col8": 5569742,
+    "col9": 5394115,
+    "col10": 4327875,
+    "col11": 5471589,
+    "col12": 5984880,
+    "col13": 5949692
+   },
+   "nonfloat_bytes_dict": 60044874,
+   "nonfloat_bytes_nodict": 60044874,
+   "float_encodings_default": {
+    "col5": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col6": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col7": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col8": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col9": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col10": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col11": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col12": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ],
+    "col13": [
+     "PLAIN",
+     "RLE",
+     "RLE_DICTIONARY"
+    ]
+   }
+  }
+ ]
+}

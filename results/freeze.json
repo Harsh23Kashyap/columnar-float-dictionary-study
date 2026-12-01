@@ -1,0 +1,15 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T15:23:37+0530",
+ "files": {
+  "PROTOCOL.md": "016dbaa116407c4788a94e124b6b6e48c1bb48ae129069819daf0fc1d050a3b5",
+  "environment/inputs.sha256": "a5c09f850f69a3ffa9a2150757b95a6a426071682e3e6b7740365d4ce5184f18",
+  "environment/pyproject.toml": "f68969d8b0c0a17d5cce56eb0b2db571835a9ac605e76e0cd1c93fb8a886dec4",
+  "environment/uv.lock": "d7d72ed94e094a5312a3e955932d6481426b26b0ac5283db60fc2d580d5e95e7",
+  "scripts/analyze.py": "42bd31c51d8a809dc0bc3dd1f884f84a5c6bf0b68ef66b2b299963d74c7f47e9",
+  "scripts/launch_sealed.py": "4de8d1b088c9afd86cb36580f84fca999e26a0af40774c39628075c147355fff",
+  "scripts/run_sealed.py": "ce2a9ca5310828e0ff9f25784005643d8d503a356a64da007ebda87a8f8ea852",
+  "src/cfb_write.py": "64b1afe5d59343170506bfc694e19921a509f5dc59155e66aea211b7c4939d89",
+  "tests/test_pipeline.py": "1dc67b739f1b0964430a7b6b9bf94065c386a27a431b222194b4168636832cb3"
+ }
+}

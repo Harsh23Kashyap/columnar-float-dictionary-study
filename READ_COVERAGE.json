@@ -1,0 +1,55 @@
+{
+  "paper": {
+    "title": "An Empirical Evaluation of Columnar Storage Formats (Extended Version)",
+    "version": "arXiv 2304.05028v3",
+    "url": "https://arxiv.org/abs/2304.05028v3",
+    "pdf_sha256": "31b5cd00e5f31b37ef85419b942088ece96c32444ec0671d645bb88c43868006"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "4.3 Predefined Workloads",
+    "Table 3 Data type distribution",
+    "Table 4 Summarized Workload Properties",
+    "5 Experimental Evaluation (intro)",
+    "5.1 Experiment Setup",
+    "5.2 Benchmark Result Overview",
+    "Figure 6 Benchmark results with predefined workloads",
+    "6 Lessons and Future Directions"
+  ],
+  "pages_total": 15,
+  "pages_read": 5,
+  "pages_skimmed": 10,
+  "pages_read_list": [1, 2, 6, 7, 13],
+  "figures_total": 28,
+  "figures_inspected": [
+    "Figure 6a File Size (rendered from figures/general_size_v2.pdf at 300 dpi, legend from general_size_v2_legend.pdf)",
+    "Figure 6b and 6c (seen on rendered page 7, not reproduced)",
+    "Table 3 and Table 4 (rendered page 7)"
+  ],
+  "code": {
+    "repo": "https://github.com/XinyuZeng/OpenFormat-Public",
+    "commit": "49a9ec791a9c303425083f44be2569d4a06589b5",
+    "license": "MIT",
+    "files_read": [
+      {"path": "python/scripts/parquet_exp.py", "lines": 75},
+      {"path": "python/scripts/orc_exp.py", "lines": 62},
+      {"path": "python/scripts/utils.py", "lines": 74},
+      {"path": "python/experiments/pq_default.json", "lines": 20},
+      {"path": "python/experiments/orc_default.json", "lines": 11},
+      {"path": "python/general/general_v2.ipynb (cells that set workloads, write files and record sizes)", "lines": 60},
+      {"path": "README.md (OpenFormat-Public, first 60 lines)", "lines": 60}
+    ]
+  },
+  "excluded": [
+    {"path": "arrow-private, orc, arrow-rs submodules", "reason": "scan time path needs source builds; not reproduced"},
+    {"path": "vector_data, image_data, python/cudf", "reason": "ML and GPU experiments, not reproduced"},
+    {"path": "Sections 2, 3, 4.1, 4.2, 5.3 to 5.9", "reason": "skimmed only; express depth; nothing is claimed from them"}
+  ],
+  "open_questions": [
+    "Which writer produced the Figure 6a files: the paper text says Arrow v9.0.0, the notebook calls arrow-rs parquet-fromcsv and ORC C++ csv-import.",
+    "The paper says each measurement is the average of three runs while the notebook loops 10 times; sizes are deterministic, so this matters only for timing.",
+    "Exact Figure 6a byte values are not printed in the paper; only bar heights are available."
+  ]
+}
