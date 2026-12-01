@@ -1,6 +1,5 @@
 # SELECTION: Andy Pavlo, CMU
 
-Checked: 2026-12-01. Speed-first rule (Harsh, 1 Dec): shortlist at most 2 papers and take the first that passes the feasibility gate. No pre-screen file exists at tracker/eligibility/andy-pavlo-cmu.json (checked 2026-12-01), so nothing was inherited. Candidate 1 passed, so a second candidate was not evaluated.
 
 ## Candidate 1: An Empirical Evaluation of Columnar Storage Formats
 
